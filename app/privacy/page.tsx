@@ -35,8 +35,10 @@ export default function PrivacyPage() {
                 Data is not sold or shared with third parties except as required for:
               </p>
               <ul className="list-disc pl-6 mb-6 text-gray-700 space-y-1">
-                <li>Email delivery (SendGrid)</li>
-                <li>Cloud storage (Firebase)</li>
+                <li>Email delivery (Resend and SendGrid)</li>
+                <li>Secure cloud storage, hosting, and database (Railway and Firebase)</li>
+                <li>Text messages securely delivered (Telnyx)</li>
+                <li>Secure backups and document storage (Dropbox)</li>
                 <li>App functionality</li>
               </ul>
 
