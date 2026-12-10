@@ -23,37 +23,55 @@ export default function PrivacyPage() {
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-white rounded-xl shadow-lg p-8 lg:p-12">
             <div className="prose prose-lg max-w-none">
-              <p className="text-gray-700 mb-6">
-                Mabry's Air Conditioning & Heating, Inc. uses this application internally for business operations.
-              </p>
+              <p className="text-sm text-gray-500 mb-6">Last updated: December 10, 2026</p>
 
               <p className="text-gray-700 mb-6">
-                The app collects customer and employee information including names, contact details, service addresses, photos, invoices, and electronic signatures strictly for HVAC service operations.
+                {businessInfo.name} respects your privacy. This page explains what information we collect, how we use it, and the choices you have.
               </p>
 
+              <h2 className="text-2xl font-bold text-primary mb-3">Information We Collect</h2>
+              <p className="text-gray-700 mb-6">
+                We collect information you give us when you request service, fill out a form on our website, or do business with us. This may include your name, phone number, email address, and service address. When we perform service, our internal business software may also store details such as photos, invoices, and electronic signatures. That software is used only by our employees.
+              </p>
+
+              <h2 className="text-2xl font-bold text-primary mb-3">How We Use It</h2>
+              <p className="text-gray-700 mb-6">
+                We use your information only to provide and manage HVAC service: scheduling appointments, sending estimates, invoices, and receipts, following up on service, and contacting you about your account or maintenance agreement.
+              </p>
+
+              <h2 className="text-2xl font-bold text-primary mb-3">Who We Share It With</h2>
               <p className="text-gray-700 mb-4">
-                Data is not sold or shared with third parties except as required for:
+                We do not sell your information. We share it only with the service providers that help us run our business:
               </p>
               <ul className="list-disc pl-6 mb-6 text-gray-700 space-y-1">
                 <li>Email delivery (Resend and SendGrid)</li>
                 <li>Secure cloud storage, hosting, and database (Railway and Firebase)</li>
                 <li>Text messages securely delivered (Telnyx)</li>
                 <li>Secure backups and document storage (Dropbox)</li>
-                <li>App functionality</li>
               </ul>
 
+              <h2 className="text-2xl font-bold text-primary mb-3">Text Messages</h2>
               <p className="text-gray-700 mb-6">
-                This app is used exclusively by company employees.
+                If you receive a text message from {businessInfo.name}, you can reply <strong>STOP</strong> at any time to stop receiving text messages, or reply <strong>HELP</strong> for assistance. Message and data rates may apply. No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. Text messaging opt-in data and consent will not be shared with any third parties.
               </p>
 
+              <h2 className="text-2xl font-bold text-primary mb-3">Questions</h2>
               <p className="text-gray-700">
-                For questions, contact:<br />
-                <a 
-                  href={`mailto:${businessInfo.email}`} 
+                For questions about this policy, contact us at{" "}
+                <a
+                  href={`mailto:${businessInfo.email}`}
                   className="text-primary hover:text-accent transition-colors font-medium"
                 >
                   {businessInfo.email}
+                </a>{" "}
+                or{" "}
+                <a
+                  href={`tel:${businessInfo.phone}`}
+                  className="text-primary hover:text-accent transition-colors font-medium"
+                >
+                  {businessInfo.phone}
                 </a>
+                .
               </p>
             </div>
           </div>
