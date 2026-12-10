@@ -148,7 +148,7 @@ export function Footer() {
       <div className="border-t border-white/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-white/60">
-            <p>&copy; {new Date().getFullYear()} {businessInfo.name}. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} {businessInfo.name} All rights reserved.</p>
             <div className="flex gap-6">
               <Link href="/about" className="hover:text-white transition-colors">About</Link>
               <Link href="/promotions" className="hover:text-white transition-colors">Promotions</Link>
