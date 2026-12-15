@@ -16,16 +16,19 @@ const SERVICE_CALL_PRICE = "$79";
 
 /**
  * SEASONAL PROMO RIBBON, sits above the two permanent price cards and mirrors the
- * current offer on /promotions. ⚠️ SWAP THIS EACH SEASON so it never goes stale:
- *   Fall/Winter → "Heater Tune-Up"   |   Spring/Summer → "AC Tune-Up"
- * Set active:false to hide it between promos. Keep it in sync with the /promotions page.
+ * current featured offer on /promotions. ⚠️ SWAP THIS EACH SEASON so it never goes stale.
+ * Shows on the homepage AND every area page (incl. the Alvin/Friendswood/Pearland GBP
+ * landing pages), so ONE edit updates the featured offer site-wide. Set active:false to
+ * hide it between promos. Keep it in sync with the /promotions page.
  */
 const SEASONAL_PROMO = {
   active: true,
-  label: "Fall Special",
-  offer: "$79 Heater Tune-Up",
-  tagline: "Get your heat checked before winter",
-  validThrough: "Now through March 31, 2027",
+  label: "Winter Special",
+  offer: "New Heater Installed, Any Size",
+  price: "$4,495",
+  brand: "RunTru by Trane",
+  tagline: "Includes all installation, labor, city permits & inspections",
+  validThrough: "Now through February 15, 2027",
   href: "/promotions",
 };
 
@@ -38,15 +41,19 @@ export async function PricingBand({ className = "bg-white pt-10 pb-2" }: { class
         {SEASONAL_PROMO.active && (
           <Link
             href={SEASONAL_PROMO.href}
-            className="mb-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-2xl border border-accent/40 bg-accent/10 px-5 py-3 text-center transition-all hover:border-accent hover:shadow-md group"
+            className="mb-4 block rounded-2xl border border-accent/40 bg-accent/10 px-5 py-4 text-center transition-all hover:border-accent hover:shadow-md group"
           >
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-white shrink-0">
-              <Flame className="w-3.5 h-3.5 shrink-0" /> {SEASONAL_PROMO.label}
-            </span>
-            <span className="text-base sm:text-lg font-black text-primary">{SEASONAL_PROMO.offer}</span>
-            <span className="text-muted-foreground text-sm hidden sm:inline">· {SEASONAL_PROMO.tagline}</span>
-            <span className="text-muted-foreground text-xs">· {SEASONAL_PROMO.validThrough}</span>
-            <span className="text-accent font-semibold text-sm group-hover:underline shrink-0">See details →</span>
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-white shrink-0">
+                <Flame className="w-3.5 h-3.5 shrink-0" /> {SEASONAL_PROMO.label}
+              </span>
+              <span className="text-lg sm:text-xl font-black text-primary">{SEASONAL_PROMO.offer} —</span>
+              <span className="text-2xl sm:text-3xl font-black text-accent leading-none">{SEASONAL_PROMO.price}</span>
+            </div>
+            <div className="mt-1.5 text-sm text-muted-foreground">
+              {SEASONAL_PROMO.brand} · {SEASONAL_PROMO.tagline} · {SEASONAL_PROMO.validThrough} ·{" "}
+              <span className="text-accent font-semibold group-hover:underline">See details →</span>
+            </div>
           </Link>
         )}
         <div className="grid md:grid-cols-2 gap-4">

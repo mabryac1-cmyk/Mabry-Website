@@ -44,6 +44,17 @@ const promotionsSchema = {
       "priceSpecification": { "@type": "UnitPriceSpecification", "price": "38", "priceCurrency": "USD", "unitText": "WK" },
       "availability": "https://schema.org/InStock",
       "seller": { "@type": "HVACBusiness", "name": "Mabry's Air Conditioning & Heating, Inc." }
+    },
+    {
+      "@type": "Offer",
+      "position": 4,
+      "name": "Winter Special — New Heater Installed, Any Size, $4,495",
+      "description": "RunTru by Trane heater installed for $4,495, any size. Price includes all installation, labor, city permits and inspections. No hidden charges, no added cost.",
+      "price": "4495",
+      "priceCurrency": "USD",
+      "validThrough": "2027-02-15",
+      "availability": "https://schema.org/InStock",
+      "seller": { "@type": "HVACBusiness", "name": "Mabry's Air Conditioning & Heating, Inc." }
     }
   ]
 };
@@ -77,6 +88,30 @@ export default function PromotionsPage() {
             <h2 className="text-3xl font-bold text-primary text-center mb-10">
               Limited-Time Special Offers
             </h2>
+
+            {/* Featured Winter Special — mirrors the site-wide PricingBand ribbon; keep the two in sync */}
+            <div className="mb-10 rounded-2xl border-2 border-accent bg-white shadow-xl overflow-hidden">
+              <div className="bg-accent text-white text-center py-2 px-4">
+                <span className="text-xs font-bold uppercase tracking-widest">Winter Special · Now Through February 15, 2027</span>
+              </div>
+              <div className="px-6 py-8 text-center">
+                <p className="text-2xl sm:text-3xl font-bold text-primary">New Heater Installed — Any Size</p>
+                <p className="text-5xl sm:text-6xl font-extrabold text-accent my-2">$4,495</p>
+                <p className="text-primary font-semibold">RunTru by Trane</p>
+                <p className="text-muted-foreground mt-2 max-w-xl mx-auto">
+                  Price includes all installation, labor, city permits &amp; inspections. No hidden charges, no added cost.
+                </p>
+                <p className="text-primary italic mt-2">A great price from a company Houston has trusted since 1986.</p>
+                <div className="mt-5 flex flex-col sm:flex-row gap-3 justify-center">
+                  <a href="tel:2813315248" className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent/90 text-white font-bold py-3 px-6 rounded-lg transition-colors">
+                    <Phone className="w-4 h-4" /> 281-331-5248
+                  </a>
+                  <a href="tel:2814828400" className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white font-bold py-3 px-6 rounded-lg transition-colors">
+                    <Phone className="w-4 h-4" /> 281-482-8400
+                  </a>
+                </div>
+              </div>
+            </div>
 
             <div className="grid md:grid-cols-3 gap-8 items-start">
 
