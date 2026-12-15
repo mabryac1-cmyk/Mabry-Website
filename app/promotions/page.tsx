@@ -3,8 +3,8 @@ import Link from "next/link";
 import { Phone, CheckCircle, CreditCard, DollarSign, Wrench } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "$79 Heater Tune-Up & 10% Off Repairs | Mabry's AC & Heating | Alvin & Houston Area",
-  description: "Current HVAC special offers: $79 fall heater tune-up (through March 31, 2027), 10% off AC & heating repairs, new system financing from $38/week. Serving Alvin, Friendswood, Pearland & Greater Houston.",
+  title: "Winter Special — New Heater Installed $4,495 | Mabry's AC & Heating",
+  description: "Winter Special: a new RunTru by Trane heater installed, any size, for $4,495 — installation, labor, city permits & inspections included (through Feb 15, 2027). Plus $79 heater tune-up & 10% off repairs. Serving Alvin, Friendswood, Pearland & Greater Houston.",
   alternates: {
     canonical: "/promotions",
   },
