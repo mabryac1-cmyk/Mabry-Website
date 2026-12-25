@@ -80,6 +80,20 @@ export async function getStartingPrices(): Promise<{ value: number; choice: numb
 
 export const fmtUSD = (n: number) => "$" + n.toLocaleString("en-US");
 
+/**
+ * Rolling "price valid until" date for structured data (schema.org Offer's
+ * priceValidUntil). Returns a date ~1 year ahead of render as YYYY-MM-DD, so the
+ * SEO price never looks stale to Google and NO ONE ever has to hand-edit a date.
+ * These pages render on the server with ISR (revalidate 300s), so this re-computes
+ * forward on its own — set-and-forget. Separate from the actual prices (those come
+ * from the CRM feed and only move when Trane pricing changes).
+ */
+export function rollingPriceValidUntil(): string {
+  const d = new Date();
+  d.setFullYear(d.getFullYear() + 1);
+  return d.toISOString().slice(0, 10);
+}
+
 // Overlay lookups for the wizard (return undefined when the feed doesn't cover it).
 export function crmSystemPrice(maps: CrmPriceMaps | null, systemType: string, family: string, tonnage: string): number | undefined {
   return maps?.systemPrices[`${systemType}|${family}|${tonnage}`];

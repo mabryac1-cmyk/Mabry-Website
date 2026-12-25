@@ -7,7 +7,7 @@ import { FAQSection } from "@/components/FAQSection";
 import { GoalCompletionBlock } from "@/components/GoalCompletionBlock";
 import { services, businessInfo } from "@/lib/data";
 import { ArrowLeft, Phone, CheckCircle, Wrench, Shield, Clock, Award } from "lucide-react";
-import { getStartingPrices, fmtUSD } from "@/lib/crm-catalog";
+import { getStartingPrices, fmtUSD, rollingPriceValidUntil } from "@/lib/crm-catalog";
 import { PricingBand } from "@/components/PricingBand";
 
 export const metadata: Metadata = {
@@ -120,7 +120,7 @@ export default async function AlvinPage() {
               "priceCurrency": "USD",
               "availability": "https://schema.org/InStock",
               "url": "https://mabryac.com/pricing",
-              "priceValidUntil": "2026-12-31"
+              "priceValidUntil": rollingPriceValidUntil()
             }
           }
         },
@@ -139,7 +139,7 @@ export default async function AlvinPage() {
               "priceCurrency": "USD",
               "availability": "https://schema.org/InStock",
               "url": "https://mabryac.com/pricing",
-              "priceValidUntil": "2026-12-31"
+              "priceValidUntil": rollingPriceValidUntil()
             }
           }
         },
@@ -158,7 +158,7 @@ export default async function AlvinPage() {
               "priceCurrency": "USD",
               "availability": "https://schema.org/InStock",
               "url": "https://mabryac.com/pricing",
-              "priceValidUntil": "2026-12-31"
+              "priceValidUntil": rollingPriceValidUntil()
             }
           }
         }

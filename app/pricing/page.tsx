@@ -3,7 +3,7 @@ import Script from "next/script";
 import Link from "next/link";
 import { Phone, CheckCircle, DollarSign, Wrench, Home, Zap } from "lucide-react";
 import PricingTool from "@/components/PricingTool";
-import { getCrmPriceMaps, getStartingPrices, fmtUSD } from "@/lib/crm-catalog";
+import { getCrmPriceMaps, getStartingPrices, fmtUSD, rollingPriceValidUntil } from "@/lib/crm-catalog";
 import { businessInfo } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -48,7 +48,7 @@ function buildPricingSchema(starting: { value: number; choice: number; premier: 
             priceCurrency: "USD",
             availability: "https://schema.org/InStock",
             url: "https://mabryac.com/pricing",
-            priceValidUntil: "2026-12-31",
+            priceValidUntil: rollingPriceValidUntil(),
           },
         },
       },
@@ -68,7 +68,7 @@ function buildPricingSchema(starting: { value: number; choice: number; premier: 
             priceCurrency: "USD",
             availability: "https://schema.org/InStock",
             url: "https://mabryac.com/pricing",
-            priceValidUntil: "2026-12-31",
+            priceValidUntil: rollingPriceValidUntil(),
             priceSpecification: {
               "@type": "PriceSpecification",
               price: starting.value.toFixed(2),
@@ -94,7 +94,7 @@ function buildPricingSchema(starting: { value: number; choice: number; premier: 
             priceCurrency: "USD",
             availability: "https://schema.org/InStock",
             url: "https://mabryac.com/pricing",
-            priceValidUntil: "2026-12-31",
+            priceValidUntil: rollingPriceValidUntil(),
             priceSpecification: {
               "@type": "PriceSpecification",
               price: starting.choice.toFixed(2),
@@ -120,7 +120,7 @@ function buildPricingSchema(starting: { value: number; choice: number; premier: 
             priceCurrency: "USD",
             availability: "https://schema.org/InStock",
             url: "https://mabryac.com/pricing",
-            priceValidUntil: "2026-12-31",
+            priceValidUntil: rollingPriceValidUntil(),
             priceSpecification: {
               "@type": "PriceSpecification",
               price: starting.premier.toFixed(2),

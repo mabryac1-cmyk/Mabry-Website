@@ -7,7 +7,7 @@
  * feed as /pricing and PricingBand), so the SEO data can never drift. Async because
  * it fetches the feed — callers await it in their server component.
  */
-import { getStartingPrices } from "./crm-catalog";
+import { getStartingPrices, rollingPriceValidUntil } from "./crm-catalog";
 
 export async function pricingMainEntity(opts: {
   cityName: string;
@@ -33,7 +33,7 @@ export async function pricingMainEntity(opts: {
       priceCurrency: "USD",
       availability: "https://schema.org/InStock",
       url: "https://mabryac.com/pricing",
-      priceValidUntil: "2026-12-31",
+      priceValidUntil: rollingPriceValidUntil(),
     },
   });
 
