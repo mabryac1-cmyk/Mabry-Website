@@ -39,7 +39,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/financing`, lastModified: today, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE_URL}/pricing`, lastModified: today, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/find-your-size`, lastModified: today, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${BASE_URL}/privacy`, lastModified: today, changeFrequency: "yearly", priority: 0.3 },
+    // /privacy is intentionally NOT listed: the page is robots noindex, and listing a
+    // noindex page in the sitemap triggers Search Console "Excluded by 'noindex' tag"
+    // alerts (Dec 2026). The page itself is unchanged and still linked from the footer.
   ];
 
   // Service pages (/services/ac-repair, etc.)
