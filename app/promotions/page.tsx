@@ -115,7 +115,7 @@ export default function PromotionsPage() {
 
             <div className="grid md:grid-cols-3 gap-8 items-start">
 
-              {/* ── Card 1: $89 Tune-Up ── */}
+              {/* ── Card 1: $79 Heater Tune-Up ── */}
               <div className="bg-white rounded-2xl shadow-xl border-2 border-accent overflow-hidden flex flex-col">
                 {/* Badge */}
                 <div className="bg-accent text-white text-center py-3 px-4">
