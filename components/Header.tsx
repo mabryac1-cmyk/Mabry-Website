@@ -5,11 +5,26 @@ import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
 import { Phone, Menu, X, ChevronDown } from "lucide-react";
 import { businessInfo, services, locations } from "@/lib/data";
+import { NORTH_HUB, getNorthArea } from "@/lib/northData";
 import logoImage from "@/attached_assets/mabrys-ac-heating-alvin-tx-logo_1768859481677.png";
 import bbbBadge from "@/attached_assets/BBB_copy_1768861233663.png";
 import googleBadge from "@/attached_assets/Google_1768861239793.png";
 
-export function Header() {
+// North menu entries, added at the end of the plain city list: the top north towns only.
+// The hub overview page is left out here (it read as a duplicate of these towns); it's still
+// linked from the footer, the homepage and every north page.
+const NORTH_MENU = ["the-woodlands", "conroe", "spring"].map((slug) => ({
+  href: `${NORTH_HUB.path}/${slug}`,
+  label: `${getNorthArea(slug)!.label}, TX`,
+}));
+
+/**
+ * showNorth comes from the (server) layout: SHOW_NORTH_LINKS is true on Tom's Mac and
+ * on private previews, and on the live site only after launch. The menu is always the
+ * original single list of cities (no group headings); when true, the north links are
+ * added at the end.
+ */
+export function Header({ showNorth = false }: { showNorth?: boolean }) {
   const [isOpen, setIsOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [areasOpen, setAreasOpen] = useState(false);
@@ -140,7 +155,7 @@ export function Header() {
                 Service Areas <ChevronDown className="w-4 h-4" />
               </button>
               {areasOpen && (
-                <div className="absolute top-full left-0 w-56 bg-white shadow-lg rounded-lg border py-2">
+                <div className={`absolute top-full left-0 w-56 bg-white shadow-lg rounded-lg border py-2`}>
                   {locations.map((location) => (
                     <Link
                       key={location.slug}
@@ -150,6 +165,12 @@ export function Header() {
                       {location.name}, {location.state}
                     </Link>
                   ))}
+                  {showNorth &&
+                    NORTH_MENU.map((item) => (
+                      <Link key={item.href} href={item.href} className="block px-4 py-2 text-sm hover:bg-muted transition-colors">
+                        {item.label}
+                      </Link>
+                    ))}
                 </div>
               )}
             </div>
@@ -217,6 +238,12 @@ export function Header() {
                   {location.name}, {location.state}
                 </Link>
               ))}
+              {showNorth &&
+                NORTH_MENU.map((item) => (
+                  <Link key={item.href} href={item.href} className="block pl-4 py-1" onClick={() => setIsOpen(false)}>
+                    {item.label}
+                  </Link>
+                ))}
             </div>
             <Link href="/promotions" className="block text-lg font-semibold" onClick={() => setIsOpen(false)}>
               Promotions

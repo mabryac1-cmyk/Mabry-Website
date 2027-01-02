@@ -1,4 +1,5 @@
 import { MetadataRoute } from "next";
+import { NORTH_LIVE, NORTH_HUB, northAreas } from "@/lib/northData";
 
 const BASE_URL = "https://mabryac.com";
 
@@ -70,5 +71,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }))
   );
 
-  return [...staticPages, ...servicePages, ...areaPages, ...comboPages];
+  // North section (Conroe & The Woodlands): listed only once NORTH_LIVE is true in lib/northData.ts
+  const northPages: MetadataRoute.Sitemap = NORTH_LIVE
+    ? [NORTH_HUB.path, ...northAreas.map((a) => `${NORTH_HUB.path}/${a.slug}`)].map((path, i) => ({
+        url: `${BASE_URL}${path}`,
+        lastModified: today,
+        changeFrequency: "monthly" as const,
+        priority: i === 0 ? 0.8 : 0.7,
+      }))
+    : [];
+
+  return [...staticPages, ...servicePages, ...areaPages, ...comboPages, ...northPages];
 }

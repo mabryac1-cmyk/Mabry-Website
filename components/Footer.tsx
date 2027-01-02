@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import { businessInfo, businessHours, services, locations } from "@/lib/data";
+import { SHOW_NORTH_LINKS, NORTH_HUB, NORTH_PHONE } from "@/lib/northData";
 
 export function Footer() {
   return (
@@ -87,6 +88,13 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              {SHOW_NORTH_LINKS && (
+                <li>
+                  <Link href={NORTH_HUB.path} className="text-white/80 hover:text-accent transition-colors">
+                    {NORTH_HUB.name}, TX
+                  </Link>
+                </li>
+              )}
             </ul>
           </div>
 
@@ -109,10 +117,6 @@ export function Footer() {
                       <span>281-331-5248</span>
                     </a>
                   </li>
-                  <li className="flex items-center gap-2 text-white/80 text-sm">
-                    <Clock className="w-4 h-4 shrink-0" />
-                    <span>{businessHours.displayShort}</span>
-                  </li>
                 </ul>
               </div>
               <div>
@@ -128,14 +132,36 @@ export function Footer() {
                       <span>281-482-8400</span>
                     </a>
                   </li>
-                  <li className="flex items-center gap-2 text-white/80 text-sm">
-                    <Clock className="w-4 h-4 shrink-0" />
-                    <span>{businessHours.displayShort}</span>
-                  </li>
                 </ul>
               </div>
+              {SHOW_NORTH_LINKS && (
+                <div className="sm:col-span-2">
+                  <p className="font-bold text-sm uppercase tracking-wider mb-3 text-white/90">Conroe &amp; The Woodlands Service Area</p>
+                  <ul className="space-y-2">
+                    <li className="flex items-start gap-2 text-white/80 text-sm">
+                      <MapPin className="w-4 h-4 shrink-0 mt-0.5" />
+                      <Link href={NORTH_HUB.path} className="hover:text-accent transition-colors">
+                        Serving Conroe, The Woodlands &amp; the Lake Conroe area
+                      </Link>
+                    </li>
+                    <li>
+                      <a href={`tel:${NORTH_PHONE.tel}`} className="flex items-center gap-2 text-white/80 hover:text-accent transition-colors text-sm">
+                        <Phone className="w-4 h-4 shrink-0" />
+                        <span>{NORTH_PHONE.display}</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              )}
             </div>
-            <div className="mt-4">
+            <p className="mt-5 flex items-start gap-2 text-white/80 text-sm">
+              <Clock className="w-4 h-4 shrink-0 mt-0.5" />
+              <span>
+                <span className="font-semibold text-white/90">Hours (all locations):</span>{" "}
+                {businessHours.weekdays.days} {businessHours.weekdays.open.replace(":00 ", "").toLowerCase()}–{businessHours.weekdays.close.replace(":00 ", "").toLowerCase()} · {businessHours.saturday.days} {businessHours.saturday.open.replace(":00 ", "").toLowerCase()}–{businessHours.saturday.close.replace(":00 ", "").toLowerCase()} · {businessHours.sunday.days} closed
+              </span>
+            </p>
+            <div className="mt-3">
               <a href={`mailto:${businessInfo.email}`} className="flex items-center gap-2 text-white/80 hover:text-accent transition-colors text-sm">
                 <Mail className="w-4 h-4 shrink-0" />
                 <span>{businessInfo.email}</span>

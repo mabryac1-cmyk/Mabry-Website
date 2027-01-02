@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { Header } from "@/components/Header";
+import { SHOW_NORTH_LINKS, northAreas } from "@/lib/northData";
 import { Footer } from "@/components/Footer";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -155,7 +156,15 @@ const businessSchema = {
     {"@type": "City", "name": "Dickinson", "addressRegion": "TX"},
     {"@type": "City", "name": "La Marque", "addressRegion": "TX"},
     {"@type": "City", "name": "Sugar Land", "addressRegion": "TX"},
-    {"@type": "City", "name": "Houston", "addressRegion": "TX"}
+    {"@type": "City", "name": "Houston", "addressRegion": "TX"},
+    // North towns (Conroe & The Woodlands): shown on previews now, on the live site once NORTH_LIVE is true
+    ...(SHOW_NORTH_LINKS
+      ? northAreas.map((a) => ({
+          "@type": a.slug === "lake-conroe" || a.slug === "woodforest" ? "Place" : "City",
+          "name": a.label,
+          "addressRegion": "TX",
+        }))
+      : []),
   ],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
@@ -227,7 +236,7 @@ export default function RootLayout({
         />
       </head>
       <body className={inter.className}>
-        <Header />
+        <Header showNorth={SHOW_NORTH_LINKS} />
         <main>{children}</main>
         <Footer />
       </body>

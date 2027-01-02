@@ -7,6 +7,10 @@ import { businessInfo, services, locations, generalFaqs } from "@/lib/data";
 import Image from "next/image";
 import { Shield, Clock, Award, ArrowRight, MapPin, Phone, Star, CheckCircle } from "lucide-react";
 import { PricingBand } from "@/components/PricingBand";
+import { SHOW_NORTH_LINKS, NORTH_HUB, NORTH_PHONE, getNorthArea } from "@/lib/northData";
+
+// North towns shown as city buttons on the homepage (Conroe & The Woodlands section)
+const NORTH_PILLS = ["conroe", "the-woodlands", "spring"].map((slug) => getNorthArea(slug)!);
 
 export const metadata: Metadata = {
   title: "AC Repair Alvin, Friendswood & Pearland | Mabry's AC & Heating",
@@ -103,7 +107,7 @@ export default function Home() {
             </div>
 
             <p className="text-lg text-white/90 max-w-lg leading-relaxed">
-              Proudly serving Alvin, Friendswood, Pearland, Manvel, Clear Lake, League City, Deer Park, Missouri City, and communities throughout the Greater Houston area. Licensed residential HVAC, {businessInfo.license}.
+              Proudly serving Alvin, Friendswood, Pearland, Manvel, Clear Lake, League City, Deer Park, Missouri City, {SHOW_NORTH_LINKS && "Conroe, The Woodlands, Spring, "}and communities throughout the Greater Houston area. Licensed residential HVAC, {businessInfo.license}.
             </p>
 
             <p className="text-sm text-white/70">
@@ -242,11 +246,15 @@ export default function Home() {
             <h2 className="text-4xl font-bold mb-4 text-primary">Our Locations</h2>
             <div className="w-24 h-1 bg-accent mx-auto"></div>
             <p className="mt-6 text-base text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              No matter where you are, we&apos;ve got you covered. Our two locations let us reach you fast, from Deer Park and Clear Lake to Sienna and Pearland, and all areas in between. Family-owned and local since 1986, we&apos;re never far when you need us.
+              {SHOW_NORTH_LINKS ? (
+                <>No matter where you are, we&apos;ve got you covered, from Conroe and The Woodlands to Deer Park, Clear Lake, Sienna and Pearland, and all areas in between. Family-owned and local since 1986, we&apos;re never far when you need us.</>
+              ) : (
+                <>No matter where you are, we&apos;ve got you covered. Our two locations let us reach you fast, from Deer Park and Clear Lake to Sienna and Pearland, and all areas in between. Family-owned and local since 1986, we&apos;re never far when you need us.</>
+              )}
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <div className={SHOW_NORTH_LINKS ? "grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto" : "grid md:grid-cols-2 gap-8 max-w-4xl mx-auto"}>
             <div className="bg-white rounded-2xl p-8 border border-gray-100 hover:shadow-xl transition-all duration-300 h-full">
               <h3 className="text-xl font-bold text-primary mb-4 uppercase tracking-wide">Alvin Office & Shop</h3>
               <div className="space-y-3 text-gray-700">
@@ -286,6 +294,28 @@ export default function Home() {
                 </Link>
               </div>
             </div>
+
+            {SHOW_NORTH_LINKS && (
+              <div className="bg-white rounded-2xl p-8 border border-gray-100 hover:shadow-xl transition-all duration-300 h-full">
+                <h3 className="text-xl font-bold text-primary mb-4 uppercase tracking-wide">Conroe &amp; The Woodlands Service Area</h3>
+                <div className="space-y-3 text-gray-700">
+                  <p className="flex items-start gap-3">
+                    <MapPin className="w-5 h-5 text-accent shrink-0 mt-0.5" />
+                    <span>Serving Conroe, The Woodlands &amp; Spring</span>
+                  </p>
+                  <a href={`tel:${NORTH_PHONE.tel}`} className="flex items-center gap-3 hover:text-accent transition-colors font-semibold">
+                    <Phone className="w-5 h-5 text-accent shrink-0" />
+                    <span>{NORTH_PHONE.display}</span>
+                  </a>
+                  <p className="text-sm text-muted-foreground pt-2">
+                    Serving North Houston, Conroe, The Woodlands, Spring, Montgomery, Magnolia, Willis, the Lake Conroe Area &amp; surrounding communities
+                  </p>
+                  <Link href={NORTH_HUB.path} className="inline-flex items-center gap-1 text-sm font-semibold text-accent hover:text-accent/80 transition-colors pt-1">
+                    View Conroe &amp; The Woodlands Area <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -300,7 +330,9 @@ export default function Home() {
               Proudly Serving Your Community
             </h2>
             <p className="text-white/80 mb-8 max-w-2xl mx-auto relative z-10">
-              With our office and shop in Alvin and a dedicated service area covering Friendswood, we provide expert HVAC services to homes throughout the greater Houston area.
+              {SHOW_NORTH_LINKS
+                ? "With our office and shop in Alvin and dedicated service areas covering Friendswood and Conroe & The Woodlands, we provide"
+                : "With our office and shop in Alvin and a dedicated service area covering Friendswood, we provide"} expert HVAC services to homes throughout the greater Houston area.
             </p>
 
             <div className="flex flex-wrap justify-center gap-4 relative z-10">
@@ -318,6 +350,17 @@ export default function Home() {
                   {location.name}, {location.state}
                 </Link>
               ))}
+              {SHOW_NORTH_LINKS &&
+                NORTH_PILLS.map((area) => (
+                  <Link
+                    key={area.slug}
+                    href={`${NORTH_HUB.path}/${area.slug}`}
+                    className="px-6 py-3 rounded-full font-semibold flex items-center gap-2 transition-all bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-white hover:text-primary"
+                  >
+                    <MapPin className="w-4 h-4" />
+                    {area.label}, TX
+                  </Link>
+                ))}
             </div>
           </div>
         </div>

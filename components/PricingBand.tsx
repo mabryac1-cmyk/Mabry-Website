@@ -21,7 +21,7 @@ const SERVICE_CALL_PRICE = "$79";
  * landing pages), so ONE edit updates the featured offer site-wide. Set active:false to
  * hide it between promos. Keep it in sync with the /promotions page.
  */
-const SEASONAL_PROMO = {
+export const SEASONAL_PROMO = {
   active: true,
   label: "Winter Special",
   offer: "New Heater Installed, Any Size",
